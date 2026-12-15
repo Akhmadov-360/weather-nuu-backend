@@ -119,8 +119,7 @@ export function createSensorTools(deps: SensorToolDeps): Tool[] {
       const r = await deps.latest(source);
       const ageSeconds = Math.max(0, Math.round((ctx.now.getTime() - Date.parse(r.recordedAt)) / 1000));
       const notes: string[] = [];
-      if (source === "street") notes.push("The street has no dust sensor: there is no dust reading outside.");
-      else if (r.pm25 === null) notes.push("The dust reading is not available right now.");
+      if (r.pm25 === null) notes.push(source === "street" ? "The street dust reading is not available right now (the street dust sensor was installed in December 2026; the sensor may be silent)." : "The dust reading is not available right now.");
       if (r.mq5 !== null || r.mq3 !== null) notes.push(MQ_NOTE);
       return {
         source,
@@ -161,12 +160,9 @@ export function createSensorTools(deps: SensorToolDeps): Tool[] {
 
   const compareRoomStreet = defineTool({
     name: "compare_room_street",
-    description: "Mean values inside (room) and outside (street) over the same period, and the difference. Dust cannot be compared: the street has no dust sensor.",
+    description: "Mean values inside (room) and outside (street) over the same period, and the difference. Dust can be compared only for the time after the street dust sensor was installed (December 2026).",
     schema: PeriodSchema.extend({ metric: z.enum(["temperature", "humidity", "pressure", "pm25", "pm10"]) }),
     handler: async (args) => {
-      if (args.metric === "pm25" || args.metric === "pm10") {
-        throw new ToolError("The street has no dust sensor, so dust inside cannot be compared with dust outside.");
-      }
       const { from, to } = checkedPeriod(args);
       const [roomRows, streetRows] = await Promise.all([
         deps.aggregate({ source: "room", from, to }),
@@ -182,6 +178,10 @@ export function createSensorTools(deps: SensorToolDeps): Tool[] {
         room,
         street,
         differenceRoomMinusStreet: room.available && street.available ? round(room.avg - street.avg) : null,
+        notes:
+          args.metric === "pm25" || args.metric === "pm10"
+            ? ["The street dust sensor was installed in December 2026: for a period before that the street has no dust readings, and the difference is not available."]
+            : [],
       };
     },
   });

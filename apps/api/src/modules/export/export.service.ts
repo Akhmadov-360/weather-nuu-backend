@@ -6,10 +6,9 @@ import type { SensorsRepo } from "../sensors/sensors.repo.js";
 import type { CansatRepo } from "../cansat/cansat.repo.js";
 
 export const EXPORT_COLUMNS: Record<ExportSource, string[]> = {
-  // Only Room has the dust sensor; street columns stay as they were so its
-  // exports don't gain two permanently empty columns.
+  // Both devices have a dust sensor (the street one since December 2026; older street rows have empty dust).
   room: ["hum", "bmpPress", "mq5", "mq3", "fusedTemp", "pm25", "pm10"],
-  street: ["hum", "bmpPress", "mq5", "mq3", "fusedTemp"],
+  street: ["hum", "bmpPress", "mq5", "mq3", "fusedTemp", "pm25", "pm10"],
   cansat: ["temp", "pressure", "humidity", "accelX"],
 };
 

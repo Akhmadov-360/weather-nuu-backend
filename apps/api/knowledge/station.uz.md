@@ -11,7 +11,7 @@ Weather NUUz (weather.nuu.uz) — O‘zbekiston Milliy universiteti (Toshkent) v
 
 ## Ikkita o‘lchov komplekti
 
-**Room** komplekti auditoriyada, konditsioner yonida turadi. U harorat, namlik, bosim, chang (PM2.5 va PM10) va ikkita gaz bahosini (MQ-5, MQ-3) o‘lchaydi. **Street** komplekti deraza tashqarisida osilgan. U harorat, namlik, bosim va o‘sha ikki gaz bahosini o‘lchaydi, chang datchigi yo‘q, shuning uchun ko‘cha uchun chang ko‘rsatkichi va AQI yo‘q, auditoriya changini ko‘cha changi bilan solishtirib bo‘lmaydi.
+**Room** komplekti auditoriyada, konditsioner yonida turadi. U harorat, namlik, bosim, chang (PM2.5 va PM10) va ikkita gaz bahosini (MQ-5, MQ-3) o‘lchaydi. **Street** komplekti deraza tashqarisida osilgan. U harorat, namlik, bosim, chang (PM2.5 va PM10, 2026-yil dekabridan o‘z Plantower datchigi) va o‘sha ikki gaz bahosini o‘lchaydi. Ko‘cha uchun chang ko‘rsatkichi va AQI bor, auditoriya changini ko‘cha changi bilan solishtirish mumkin; datchik o‘rnatilgunga qadar yozuvlarda chang yo‘q.
 
 ## Cheklovlar
 

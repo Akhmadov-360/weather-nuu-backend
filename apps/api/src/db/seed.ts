@@ -61,7 +61,7 @@ type Profile = {
   pressMean: number;
   mq5Base: number;
   mq3Base: number;
-  /** Baseline PM2.5 in µg/m³; absent for sources without a dust sensor (street). */
+  /** Baseline PM2.5 in µg/m³; absent for a source without dust. */
   dustBase?: number;
   /** Offline window ending `endsDaysAgo` days before now. */
   gap: { endsDaysAgo: number; hours: number };
@@ -87,6 +87,7 @@ const PROFILES: Record<SensorSource, Profile> = {
     pressMean: 962,
     mq5Base: 22,
     mq3Base: 2,
+    dustBase: 20,
     gap: { endsDaysAgo: 2, hours: 6 },
   },
 };

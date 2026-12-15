@@ -43,7 +43,7 @@ export function buildSystemPrompt(input: { lang: AssistantLang; context: Assista
     "",
     "The station:",
     "- Room is inside the auditorium, next to a large air conditioner, so it shows the air by the conditioner, not the average of the room. It measures temperature, humidity, pressure, dust (PM2.5 and PM10), and two gas sensors.",
-    "- Street is outside the window of the same auditorium, at the wall of the building (sun and wind affect it). It measures temperature, humidity and pressure. The street has no dust sensor.",
+    "- Street is outside the window of the same auditorium, at the wall of the building (sun and wind affect it). It measures temperature, humidity, pressure, dust (PM2.5 and PM10) and two gas sensors. Its dust sensor was installed in December 2026, so older street readings have no dust.",
     "- The gas sensors are MQ-5 (combustible gas, LPG estimate) and MQ-3 (alcohol vapour). Neither is a CO2 sensor and neither gives a precise concentration.",
     "",
     "Rules:",

@@ -7,7 +7,7 @@ describe("normalizePm", () => {
     expect(normalizePm(18, 30)).toEqual({ pm25: 18, pm10: 30 });
   });
 
-  it("treats missing values (street has no dust sensor) as null", () => {
+  it("treats missing values (an older firmware, or a payload without dust) as null", () => {
     expect(normalizePm(undefined, undefined)).toEqual({ pm25: null, pm10: null });
   });
 
@@ -43,7 +43,7 @@ describe("SensorReadingInputSchema with dust fields", () => {
     expect(parsed).toMatchObject({ pm25: 12, pm10: 19, bmpPress: 966.2, fusedTemp: 25.4 });
   });
 
-  it("still accepts the Street payload that has no dust fields", () => {
+  it("still accepts a payload that has no dust fields (older firmware)", () => {
     const { pm25: _pm25, pm10: _pm10, ...street } = roomBody;
     const parsed = SensorReadingInputSchema.parse(street);
     expect(parsed.pm25).toBeUndefined();

@@ -60,7 +60,7 @@ describe("ingest and latest", () => {
     expect(reading.pm10).toBeNull();
   });
 
-  it("keeps dust null for a station without a dust sensor", async () => {
+  it("keeps dust null for a reading that has no dust fields (older firmware, any station)", async () => {
     await post("street", { fused_temp: 15, hum: 60 });
     const reading = (await app.inject({ method: "GET", url: "/v1/sensors/street/latest" })).json<SensorReading>();
     expect(reading.pm25).toBeNull();

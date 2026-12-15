@@ -15,6 +15,8 @@ const FRESH_MINUTES = 10;
 /** The speed of air exchange is looked for in the readings of this many days, and re-estimated this often. */
 const LAMBDA_DAYS = 14;
 const LAMBDA_TTL_MS = 6 * 3_600_000;
+/** What the answer calls the dust measured by the Street kit. */
+const STREET_SENSOR_SOURCE = "Street sensor (Plantower PMS)";
 
 export type VentilationDeps = {
   aggregate(params: { source: "room" | "street"; from: Date; to: Date }): Promise<AggregateBucketRow[]>;
@@ -35,7 +37,7 @@ function recentMean(rows: AggregateBucketRow[], pick: (r: AggregateBucketRow) =>
 
 /**
  * The advice on the window of the auditorium (link 2): the dust inside from the Room kit, the dust outside from the
- * model (the Street kit has no dust sensor), the speed of air exchange measured in this room when its readings
+ * Street sensor (the forecast model when that sensor is silent), the speed of air exchange measured in this room when its readings
  * contain enough ventilations and taken from the literature when they do not, and the rule of advice.ts with its memory.
  */
 export class VentilationService {
@@ -96,18 +98,27 @@ export class VentilationService {
     ]);
     const inside = recentMean(roomRows, (r) => r.pm25.avg, now);
     const streetTemp = recentMean(streetRows, (r) => r.temp.avg, now);
+    // The sensor at the wall of the building is a measurement and goes first; the model answers when it is silent.
+    const streetSince = now.getTime() - INSIDE_MINUTES * MINUTE;
+    const streetDust = recentMean(streetRows.filter((r) => Date.parse(r.ts) >= streetSince), (r) => r.pm25.avg, now);
+    const outside = streetDust
+      ? { pm25: Math.round(streetDust.value * 10) / 10, at: streetDust.at.toISOString(), kind: "sensor" as const, source: STREET_SENSOR_SOURCE, attributionUrl: null }
+      : outdoor
+        ? { pm25: outdoor.current.pm25, at: outdoor.current.at.toISOString(), kind: "model" as const, source: OUTDOOR_SOURCE.name, attributionUrl: OUTDOOR_SOURCE.url }
+        : null;
+    // The forecast is the model's and has the scale of the model, not of this sensor: next to a sensor it would be
+    // compared in two different units of measure, so it is used only when the model is the source of "now" too.
+    const forecast = outside?.kind === "model" ? (outdoor?.forecast ?? []) : [];
 
     const settings = DEFAULT_SETTINGS;
     const common = {
       computedAt: now.toISOString(),
       inside: inside ? { pm25: Math.round(inside.value * 10) / 10, at: inside.at.toISOString() } : null,
-      outside: outdoor
-        ? { pm25: outdoor.current.pm25, at: outdoor.current.at.toISOString(), kind: "model" as const, source: OUTDOOR_SOURCE.name, attributionUrl: OUTDOOR_SOURCE.url }
-        : null,
+      outside,
       outsideTemp: streetTemp ? Math.round(streetTemp.value * 10) / 10 : null,
       horizonMinutes: settings.horizonMinutes,
       lambda,
-      forecast: (outdoor?.forecast ?? []).slice(0, 6),
+      forecast: forecast.slice(0, 6),
     };
 
     let value: VentilationAdvice;
@@ -120,12 +131,12 @@ export class VentilationService {
         this.state,
         {
           inside: inside.value,
-          outside: outdoor ? outdoor.current.pm25 : null,
+          outside: outside ? outside.pm25 : null,
           outsideTemp: streetTemp ? streetTemp.value : null,
           lambdaOpen: lambda.value,
           lambdaOpenRange: lambda.range,
           lambdaSource: lambda.source,
-          outsideForecast: outdoor?.forecast ?? [],
+          outsideForecast: forecast,
         },
         now.getTime(),
         settings,

@@ -9,7 +9,7 @@ title: NUUz stansiyasi datchiklari va ularning cheklovlari
 
 Har bir komplekt ESP32 mikrokontrolleri asosida qurilgan. Ko‘rsatkichlar arzon datchiklarning baholari, laboratoriya o‘lchovlari emas.
 
-## Chang datchigi (Plantower PMS, faqat auditoriyada)
+## Chang datchigi (Plantower PMS, auditoriyada va ko‘chada)
 
 Lazerli zarracha hisoblagich: havo oqimidagi zarrachalarni sanaydi va sonini PM1.0, PM2.5 va PM10 ning massaviy konsentratsiyasiga (mkg/m³) aylantiradi. PM2.5 — 2,5 mkm dan mayda zarrachalar, PM10 — 10 mkm dan mayda zarrachalar. Cheklovlar: havo namligi yuqori bo‘lsa, ko‘rsatkich oshib ketishi mumkin; qiymatlar etalon asbobdan farq qilishi mumkin, shuning uchun ulardan o‘zgarishlarni kuzatish uchun foydalaniladi. Chang datchigi faqat auditoriyada o‘rnatilgan. Ko‘cha komplektida chang datchigi yo‘q.
 

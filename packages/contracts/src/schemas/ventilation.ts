@@ -18,16 +18,18 @@ export const VentilationAdviceSchema = z.object({
   /** Dust inside now (the mean of the last minutes of the Room kit), µg/m³; `null` when the kit is silent. */
   inside: z.object({ pm25: z.number(), at: Instant }).nullable(),
   /**
-   * Dust outside. The Street kit has no dust sensor, so this is a model estimate (not a measurement), and the
-   * answer says so and names the source, as its licence asks.
+   * Dust outside. `sensor`: the mean of the last minutes of the Street kit (a measurement at the wall of the building).
+   * `model`: the forecast model of the city air, used when the Street sensor is silent; it is not a measurement, and the
+   * answer says so and names the source, as its licence asks (so it has a link).
    */
   outside: z
     .object({
       pm25: z.number(),
       at: Instant,
-      kind: z.literal("model"),
+      kind: z.enum(["sensor", "model"]),
       source: z.string(),
-      attributionUrl: z.string().url(),
+      /** The link to the source that the licence of a model asks for; `null` for the Street sensor. */
+      attributionUrl: z.string().url().nullable(),
     })
     .nullable(),
   /** Temperature at the Street kit, °C; `null` when it is silent. */

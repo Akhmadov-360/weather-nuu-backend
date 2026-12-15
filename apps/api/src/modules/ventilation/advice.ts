@@ -26,7 +26,7 @@ export type Reason =
 export type AdviceInput = {
   /** Dust inside now, µg/m³. */
   inside: number;
-  /** Dust outside now, µg/m³: `null` when nothing is known (the Street kit has no dust sensor). */
+  /** Dust outside now, µg/m³: `null` when nothing is known (the Street sensor is silent and the model does not answer). */
   outside: number | null;
   /** Temperature outside, °C (for comfort); `null` when unknown. */
   outsideTemp?: number | null;
