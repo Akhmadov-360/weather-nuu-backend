@@ -109,7 +109,7 @@ export const AggregateBucketSchema = z.object({
   mq5: MetricStatsSchema,
   mq3: MetricStatsSchema,
   temp: MetricStatsSchema,
-  /** Dust sensor; all-null for sources without one (street). */
+  /** Dust sensor; all-null for readings without dust (a failed read, or the street before its sensor was installed). */
   pm25: MetricStatsSchema,
   pm10: MetricStatsSchema,
 });

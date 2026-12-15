@@ -20,11 +20,11 @@ describe("buildSystemPrompt", () => {
     expect(text).toMatch(/medical advice/i);
   });
 
-  it("describes the station: Room by the air conditioner, Street outside the window without a dust sensor", () => {
+  it("describes the station: Room by the air conditioner, Street outside the window with its own dust sensor", () => {
     const text = prompt();
     expect(text).toMatch(/air conditioner/i);
     expect(text).toMatch(/outside the window/i);
-    expect(text).toMatch(/street[^.]*no dust sensor/i);
+    expect(text).toMatch(/Street is outside[\s\S]*dust sensor was installed in December 2026/i);
   });
 
   it("gives the time in Tashkent", () => {

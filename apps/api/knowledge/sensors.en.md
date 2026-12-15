@@ -9,7 +9,7 @@ title: Sensors of the NUUz station and their limits
 
 Each kit is built around an ESP32 microcontroller. The readings are estimates from low-cost sensors, not laboratory measurements.
 
-## Dust sensor (Plantower PMS, room only)
+## Dust sensor (Plantower PMS, room and street)
 
 A laser particle sensor: it counts particles in a stream of air and converts the counts to the mass concentration of PM1.0, PM2.5 and PM10 in µg/m³. PM2.5 means particles smaller than 2.5 µm, PM10 smaller than 10 µm. Limits: the conversion assumes a typical particle; high air humidity can make the sensor overstate the dust because particles swell; the values can differ from a reference instrument, so use them to follow changes and to compare hours and days. The dust sensor is installed only in the room. The street kit has no dust sensor.
 

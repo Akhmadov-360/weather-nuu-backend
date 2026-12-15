@@ -1,8 +1,8 @@
 /**
- * Dust outside as a MODEL estimate. The Street kit has no dust sensor, so the platform takes the forecast model of the
- * Copernicus Atmosphere Monitoring Service (CAMS) through the free API of Open-Meteo, for the point of the station.
- * It is a model with a grid of about 11 km, not a measurement at the wall of the building: everything that shows it
- * says "model" and names the source. When the stations of the city (task B6) arrive, they replace it.
+ * Dust outside as a MODEL estimate. It is used when the Street dust sensor is silent, and for the forecast of the next
+ * hours: the platform takes the forecast model of the Copernicus Atmosphere Monitoring Service (CAMS) through the free
+ * API of Open-Meteo, for the point of the station. It is a model with a grid of about 11 km, not a measurement at the
+ * wall of the building: everything that shows it says "model" and names the source.
  *
  * Terms of the data (read 23.11.2026): CC BY 4.0, a link to Open-Meteo next to the data, and an attribution to the
  * CAMS ENSEMBLE data provider; the free API is for non-commercial use only (under 10 000 calls a day), no key.

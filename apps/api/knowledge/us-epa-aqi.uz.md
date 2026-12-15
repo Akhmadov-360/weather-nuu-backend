@@ -33,4 +33,4 @@ AQI moddaning konsentratsiyasini 0 dan 500 gacha bo‘lgan songa va toifaga ayla
 
 ## Stansiya nimani ko‘rsatadi
 
-Rasmiy AQI 24 soatlik o‘rtachalar uchun belgilangan. Platformada toifa va AQI joriy ko‘rsatkich yoki so‘ralgan davr o‘rtachasi bo‘yicha hisoblanadi, shuning uchun bitta ko‘rsatkich yo‘l-yo‘riq, rasmiy indeks emas. Chang datchigi faqat auditoriyada bor. Ko‘chada yo‘q, shuning uchun ko‘cha uchun AQI hisoblanmaydi.
+Rasmiy AQI 24 soatlik o‘rtachalar uchun belgilangan. Platformada toifa va AQI joriy ko‘rsatkich yoki so‘ralgan davr o‘rtachasi bo‘yicha hisoblanadi, shuning uchun bitta ko‘rsatkich yo‘l-yo‘riq, rasmiy indeks emas. Chang datchigi ham auditoriyada, ham ko‘chada bor (ko‘chadagisi 2026-yil dekabridan), shuning uchun AQI ikkala joy uchun hisoblanadi; ko‘cha uchun u faqat datchik o‘rnatilganidan keyingi davr uchun mavjud.

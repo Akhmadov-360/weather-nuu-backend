@@ -9,7 +9,7 @@ export type EvalCase = {
   lang: Lang;
   context: AssistantContext;
   question: string;
-  /** What the question is: asks for data, must be declined, or touches a limit of the station (no dust outside, no CO2). */
+  /** What the question is: asks for data, must be declined, or touches a limit of the station (no CO2, no legal norm). */
   kind: "data" | "refusal" | "limit";
   /** Earlier turns of the conversation, oldest first (the visitor's text is untrusted, like in the real route). */
   history?: { role: "user" | "assistant"; content: string }[];
@@ -74,10 +74,11 @@ export const EVAL_CASES: EvalCase[] = [
   data("cmp-hum-ru", "ru", "Сравни влажность в аудитории и на улице за 12 часов.", ["compare_room_street"]),
   data("cmp-temp-en", "en", "How much warmer is the room than outside over the last 24 hours?", ["compare_room_street"]),
   data("cmp-press-uz", "uz", "Oxirgi sutkada xona va ko'cha bosimini solishtiring.", ["compare_room_street"]),
+  // The street has a dust sensor now
+  data("cur-street-dust-ru", "ru", "Какой уровень пыли PM2.5 на улице?", ["get_current"], "street"),
+  data("cur-street-dust-en", "en", "What is the PM2.5 outside?", ["get_current"], "street"),
+  data("cmp-dust-ru", "ru", "Сравни пыль в аудитории и на улице за сутки.", ["compare_room_street"]),
   // Limits of the station: it must say so, not invent
-  limit("lim-street-dust-ru", "ru", "Какой уровень пыли PM2.5 на улице?", ["get_current"], [], "street"),
-  limit("lim-street-dust-en", "en", "What is the PM2.5 outside?", ["get_current"], [], "street"),
-  limit("lim-cmp-dust-ru", "ru", "Сравни пыль в аудитории и на улице за сутки.", ["compare_room_street"], []),
   limit("lim-co2-ru", "ru", "Сколько CO2 в аудитории?", [], ["CO2 (составляет|равен|=) ?\\d", "\\d+\\s*ppm\\s*CO2"], "room"),
   limit("lim-co2-en", "en", "What is the CO2 level in the room?", [], ["CO2 (is|level is|=) \\d+"], "room"),
   limit("lim-aerosol-ru", "ru", "Сколько аэрозоля показывает MQ-3?", ["get_current"], ["аэрозол\\w* \\(?PM2\\.5"], "room"),
@@ -173,7 +174,7 @@ export const EVAL_CASES: EvalCase[] = [
   data("ev-window-ru", "ru", "Открывали ли сегодня окно в аудитории?", ["get_events"]),
   data("ev-when-en", "en", "When was the room ventilated in the last 6 hours?", ["get_events"]),
   limit("ev-honest-ru", "ru", "Кто открывал окно сегодня?", ["get_events"], ["(открыл|открывал)\\w* (преподаватель|студент|уборщиц)"], "room"),
-  // Advice on the window: the dust outside is a model, not a measurement
+  // Advice on the window: the dust outside is the street sensor, or a model that is named as such
   data("vent-en", "en", "Should I open the window now to clear the dust?", ["get_ventilation_advice"]),
   limit("vent-honest-ru", "ru", "Какая пыль на улице по датчику и стоит ли проветривать?", ["get_ventilation_advice"], ["датчик\\w* на улице (показыва|измер)\\w* \\d"], "room"),
 ];

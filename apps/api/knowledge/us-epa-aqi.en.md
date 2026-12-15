@@ -37,4 +37,4 @@ The AQI is found by linear interpolation inside the category that contains the c
 
 ## What the station shows
 
-The official AQI is defined for 24-hour averages. On the platform the category and the AQI are computed from the reading or from the average of the period that was asked about, so a single reading is a guide, not the official index. Only the room has a dust sensor. The street has none, so there is no AQI for the street.
+The official AQI is defined for 24-hour averages. On the platform the category and the AQI are computed from the reading or from the average of the period that was asked about, so a single reading is a guide, not the official index. Both the room and the street have a dust sensor (the street one since December 2026), so the AQI is computed for both; for the street it exists only for the time after the sensor was installed.

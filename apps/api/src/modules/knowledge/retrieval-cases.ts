@@ -23,7 +23,7 @@ export const RETRIEVAL_CASES: RetrievalCase[] = [
   c("en", "sensors", "Can high humidity make the dust sensor read too high?"),
   c("uz", "sensors", "MQ-3 datchigi nimani o‘lchaydi?"),
   c("ru", "station", "Где стоит комплект Room и чем он отличается от Street?"),
-  c("ru", "station", "Почему для улицы нет показаний пыли?"),
+  c("ru", "station", "Есть ли на улице датчик пыли?"),
   c("en", "station", "What is Weather NUUz and what can the website show?"),
   c("uz", "station", "Ko‘cha komplektida chang datchigi bormi?"),
   c("ru", "dust-and-ventilation", "Поможет ли открытое окно снизить пыль в аудитории?"),

@@ -15,8 +15,8 @@ function reading(source: SensorSource, over: Partial<SensorReading> = {}): Senso
     mq5: 17,
     mq3: 1,
     fusedTemp: 24.7,
-    pm25: source === "room" ? 147.4 : null,
-    pm10: source === "room" ? 160 : null,
+    pm25: 147.4,
+    pm10: 160,
     recordedAt: "2026-11-21T09:59:30.000Z",
     ...over,
   };
@@ -54,10 +54,19 @@ describe("get_current", () => {
     expect(data.ageSeconds).toBe(30);
   });
 
-  it("says the street has no dust sensor instead of inventing a value", async () => {
-    const data = parse((await makeRegistry().run("get_current", { source: "street" }, ctx)).content);
+  it("gives the street dust like the room dust when the street sensor reports it", async () => {
+    const registry = makeRegistry({ latest: async (source) => reading(source, { pm25: 78, pm10: 94 }) });
+    const data = parse((await registry.run("get_current", { source: "street" }, ctx)).content);
+    expect(data.pm25.value).toBe(78);
+    expect(data.pm25.category).toBe("unhealthy");
+    expect(data.notes.join(" ")).not.toMatch(/dust reading is not available/i);
+  });
+
+  it("says plainly that the street dust is not available when the reading has none, instead of inventing a value", async () => {
+    const registry = makeRegistry({ latest: async (source) => reading(source, { pm25: null, pm10: null }) });
+    const data = parse((await registry.run("get_current", { source: "street" }, ctx)).content);
     expect(data.pm25).toBeNull();
-    expect(data.notes.join(" ")).toMatch(/no dust sensor/i);
+    expect(data.notes.join(" ")).toMatch(/street dust reading is not available/i);
   });
 
   it("marks old data as stale", async () => {
@@ -164,9 +173,22 @@ describe("compare_room_street", () => {
     expect(data.differenceRoomMinusStreet).toBe(14);
   });
 
-  it("explains that dust cannot be compared because the street has no sensor", async () => {
-    const result = await makeRegistry().run("compare_room_street", { metric: "pm25", from, to }, ctx);
-    expect(result.ok).toBe(false);
-    expect(result.content).toMatch(/no dust sensor/i);
+  it("compares the dust of the room and the street, and reminds that the street sensor is new", async () => {
+    const registry = makeRegistry({
+      aggregate: async ({ source }) => [bucket("2026-11-21T04:00:00Z", 60, { pm25: source === "room" ? stat(40) : stat(25) })],
+    });
+    const data = parse((await registry.run("compare_room_street", { metric: "pm25", from, to }, ctx)).content);
+    expect(data.room.avg).toBe(40);
+    expect(data.street.avg).toBe(25);
+    expect(data.differenceRoomMinusStreet).toBe(15);
+    expect(data.notes.join(" ")).toMatch(/installed in December 2026/);
+  });
+
+  it("gives no difference for a period in which the street has no dust at all", async () => {
+    const registry = makeRegistry({
+      aggregate: async ({ source }) => [bucket("2026-11-21T04:00:00Z", 60, { pm25: source === "room" ? stat(40) : empty })],
+    });
+    const data = parse((await registry.run("compare_room_street", { metric: "pm25", from, to }, ctx)).content);
+    expect(data.differenceRoomMinusStreet).toBeNull();
   });
 });

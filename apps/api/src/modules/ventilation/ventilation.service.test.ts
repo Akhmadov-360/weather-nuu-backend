@@ -112,6 +112,32 @@ describe("VentilationService", () => {
     expect(a.gain).toBeGreaterThan(0);
   });
 
+  it("takes the dust of the street sensor, not the model, when the sensor reports it, and says it is a measurement", async () => {
+    const a = await service({ street: lastMinutes(6, { temp: stats(9.3), pm25: stats(30) }), outdoor: outdoor(14.1, [{ hours: 1, value: 10 }]) }).s.advice();
+    expect(VentilationAdviceSchema.safeParse(a).success).toBe(true);
+    expect(a.outside).toMatchObject({ pm25: 30, kind: "sensor", source: "Street sensor (Plantower PMS)", attributionUrl: null });
+    expect(a.verdict).toBe("open");
+  });
+
+  it("does not open the window to a street that the sensor shows dirtier than the room, whatever the model says", async () => {
+    const a = await service({ street: lastMinutes(6, { temp: stats(9.3), pm25: stats(78) }), outdoor: outdoor(14.1, [{ hours: 1, value: 10 }]) }).s.advice();
+    expect(a).toMatchObject({ verdict: "dont_open", reason: "outside_worse" });
+    expect(a.outside!.kind).toBe("sensor");
+  });
+
+  it("does not mix the model forecast with the sensor: with the sensor the forecast is empty and nothing is waited for", async () => {
+    const a = await service({ street: lastMinutes(6, { temp: stats(9.3), pm25: stats(78) }), outdoor: outdoor(14.1, [{ hours: 1, value: 10 }]) }).s.advice();
+    expect(a.forecast).toEqual([]);
+    expect(a.waitHours).toBeNull();
+  });
+
+  it("falls back to the model when the street sensor is silent or its last reading is old", async () => {
+    const silent = await service({ street: lastMinutes(6, { temp: stats(9.3), pm25: stats(null) }) }).s.advice();
+    expect(silent.outside).toMatchObject({ kind: "model", pm25: 14.1 });
+    const old = await service({ street: lastMinutes(6, { temp: stats(9.3), pm25: stats(30) }, new Date(NOW.getTime() - 30 * MIN)) }).s.advice();
+    expect(old.outside!.kind).toBe("model");
+  });
+
   it("uses the literature value and says so when the readings have no ventilations, and does not call it verified", async () => {
     const a = await service().s.advice();
     expect(a.lambda).toMatchObject({ source: "prior", verified: false, range: null });
@@ -226,7 +252,8 @@ describe("the tool get_ventilation_advice", () => {
     expect(r.ok).toBe(true);
     const body = JSON.parse(r.content);
     expect(body.verdict).toBe("open");
-    expect(body.dustOutsideModel).toBe(14.1);
+    expect(body.dustOutside).toBe(14.1);
+    expect(body.dustOutsideSource).toBe("model");
     expect(body.airExchangeSource).toBe("prior");
     const notes = (body.notes as string[]).join(" ");
     expect(notes).toMatch(/MODEL estimate/);
@@ -234,10 +261,19 @@ describe("the tool get_ventilation_advice", () => {
     expect(notes).toMatch(/no checked source/);
   });
 
+  it("says that the dust outside is measured by the street sensor, not a model, when it is", async () => {
+    const r = await createVentilationTool(async () => ({ ...base, outside: { pm25: 30, at: NOW.toISOString(), kind: "sensor", source: "Street sensor (Plantower PMS)", attributionUrl: null } })).run({}, ctx);
+    const body = JSON.parse(r.content);
+    expect(body.dustOutsideSource).toBe("sensor");
+    const notes = (body.notes as string[]).join(" ");
+    expect(notes).toMatch(/measured by the Street sensor/);
+    expect(notes).not.toMatch(/MODEL estimate/);
+  });
+
   it("tells the model plainly when there is not enough data", async () => {
     const r = await createVentilationTool(async () => ({ ...base, verdict: "unknown", reason: "no_outdoor_data", outside: null, predicted: null, predictedRange: null, gain: null, lambda: { value: 6, source: "data", verified: true, range: [5, 7] } })).run({}, ctx);
     const body = JSON.parse(r.content);
-    expect(body.dustOutsideModel).toBeNull();
+    expect(body.dustOutside).toBeNull();
     expect((body.notes as string[]).join(" ")).toMatch(/not enough data/);
     expect((body.notes as string[]).join(" ")).not.toMatch(/literature value/);
   });

@@ -13,9 +13,11 @@ describe("ventilation advice contract", () => {
     expect(VentilationAdviceSchema.safeParse({ ...example.advice, verdict: "unknown", reason: "no_outdoor_data", outside: null, predicted: null, predictedRange: null, gain: null, forecast: [] }).success).toBe(true);
   });
 
-  it("says that the outdoor dust is a model: any other kind is refused", () => {
+  it("says where the outdoor dust is from: the street sensor (no link) or the model (with its link); any other kind is refused", () => {
     const outside = example.advice.outside as object;
-    expect(VentilationAdviceSchema.safeParse({ ...example.advice, outside: { ...outside, kind: "sensor" } }).success).toBe(false);
+    expect(VentilationAdviceSchema.safeParse({ ...example.advice, outside: { ...outside, kind: "sensor", source: "Street sensor (Plantower PMS)", attributionUrl: null } }).success).toBe(true);
+    expect(VentilationAdviceSchema.safeParse({ ...example.advice, outside: { ...outside, kind: "model" } }).success).toBe(true);
+    expect(VentilationAdviceSchema.safeParse({ ...example.advice, outside: { ...outside, kind: "station" } }).success).toBe(false);
   });
 
   it("refuses an unknown verdict and a speed that is not positive", () => {

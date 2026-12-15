@@ -49,7 +49,7 @@ describe("planAnomalies", () => {
     expect(kinds).toEqual(new Set(["gap", "outlier", "stuck"]));
   });
 
-  it("gives only the room dust anomalies (the street has no dust sensor)", () => {
+  it("plants the dust defects in the room only (one place is enough to test the cleaning)", () => {
     const dust = (s: "room" | "street") =>
       planAnomalies({ endMs: END, stepMs: STEP, days: 90, source: s }).filter((p) => p.metric === "pm25" || p.metric === "pm10");
     expect(dust("room").length).toBeGreaterThan(0);

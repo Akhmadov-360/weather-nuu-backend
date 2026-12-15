@@ -11,7 +11,7 @@ Weather NUUz (weather.nuu.uz) is a web platform of the National University of Uz
 
 ## Two measuring kits
 
-The **Room** kit stands in the auditorium, next to the air conditioner. It measures temperature, humidity, pressure, dust (PM2.5 and PM10) and two gas estimates (MQ-5, MQ-3). The **Street** kit hangs outside the window. It measures temperature, humidity, pressure and the same two gas estimates, and has no dust sensor, so there is no dust reading or AQI for the street, and room dust cannot be compared with street dust.
+The **Room** kit stands in the auditorium, next to the air conditioner. It measures temperature, humidity, pressure, dust (PM2.5 and PM10) and two gas estimates (MQ-5, MQ-3). The **Street** kit hangs outside the window. It measures temperature, humidity, pressure, dust (PM2.5 and PM10, with its own Plantower sensor since December 2026) and the same two gas estimates. The street has a dust reading and an AQI, and room dust can be compared with street dust; readings before the sensor was installed have no dust.
 
 ## What the website offers
 

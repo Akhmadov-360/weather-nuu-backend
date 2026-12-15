@@ -14,7 +14,7 @@ Fine particles (PM2.5) get indoors with outdoor air through gaps and open window
 
 ## When opening a window helps
 
-Opening a window replaces room air with outdoor air. It lowers the room dust only when the outdoor air is cleaner. The Street kit of the station has no dust sensor, so the platform cannot say whether the outdoor air is cleaner; the temperature and humidity of the street can be compared. A rise of the dust after cleaning is short, and ventilation shortens it.
+Opening a window replaces room air with outdoor air. It lowers the room dust only when the outdoor air is cleaner. The Street kit of the station has its own dust sensor (since December 2026), so the platform compares the dust inside with the dust at the wall of the building; when the street sensor is silent, the advice falls back to a forecast model of the city air and says so. A rise of the dust after cleaning is short, and ventilation shortens it.
 
 ## What the air conditioner does
 
